@@ -111,20 +111,6 @@ services:
       - 6060:8080
       - 9000:9000
 
-  app:
-    image: terrifix_mesh:latest
-    container_name: terrifix_mesh
-    restart: unless-stopped
-    env_file:
-      - .env
-    ports:
-      - 7777:7777
-    depends_on:
-      keycloak:
-        condition: service_started
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
 volumes:
   postgres_data:
     driver: local
