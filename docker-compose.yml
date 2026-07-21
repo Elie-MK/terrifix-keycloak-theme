@@ -83,7 +83,7 @@ services:
       - --log-file=/opt/keycloak/data/log/keycloak.log
       - --tracing-enabled=true
     environment:
-      KC_HOSTNAME: https://terrifixkc.ngrok.io
+      KC_HOSTNAME: localhost
       # Align KC_HOSTNAME_PORT with the published port below (8080)
       KC_HOSTNAME_PORT: 8080
       KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
