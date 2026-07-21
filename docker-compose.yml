@@ -1,0 +1,135 @@
+name: mesh
+
+services:
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.rootfs=/rootfs"
+      - "--path.sysfs=/host/sys"
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
+    ports:
+      - "9100:9100"
+
+  grafana:
+    image: grafana/otel-lgtm:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000" # Grafana UI
+      - "9090:9090" # Prometheus UI
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+      - "3100:3100" # Loki UI
+    env_file:
+      - .env
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./prometheus.yml:/otel-lgtm/prometheus.yaml:ro
+    environment:
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
+      - GF_SERVER_ROOT_URL=http://grafana:3000 # or https://your-domain.com/grafana/ if using domain
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+      - GF_SERVER_DOMAIN=localhost
+
+  postgres:
+    image: "postgres:16"
+    container_name: postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - 15432:5432
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.5
+    container_name: keycloak
+    env_file:
+      - .env
+    depends_on:
+      grafana:
+        condition: service_started
+      postgres:
+        condition: service_started
+    restart: unless-stopped
+    command:
+      - start
+      - --metrics-enabled=true
+      - --event-metrics-user-enabled=true
+      - --event-metrics-user-tags=realm,clientId
+      - --event-metrics-user-events=login,logout,refresh_token
+      - --http-metrics-histograms-enabled=true
+      - --cache-metrics-histograms-enabled=true
+      - --http-metrics-slos=250
+      - --import-realm
+      - --log-level=info,warn,error,trace
+      - --log=console,file
+      - --log-file=/opt/keycloak/data/log/keycloak.log
+      - --tracing-enabled=true
+    environment:
+      KC_HOSTNAME: https://terrifixkc.ngrok.io
+      # Align KC_HOSTNAME_PORT with the published port below (8080)
+      KC_HOSTNAME_PORT: 8080
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_DB: postgres
+      # Make the JDBC URL explicit including default Postgres port
+      KC_DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      KC_DB_USERNAME: ${POSTGRES_USER}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      KC_HTTP_RELATIVE_PATH: /
+      KC_PROXY_HEADERS: xforwarded
+      KC_HOSTNAME_STRICT: "false"
+      KC_TRACING_ENDPOINT: "http://grafana:4317"
+      KC_TRACING_PROTOCOL: "grpc"
+    volumes:
+      - ./terrifix-realm.json:/opt/keycloak/data/import/terrifix-realm.json
+      - ./quarkus.properties:/opt/keycloak/conf/quarkus.properties:ro
+      - kc_log_data:/var/log/keycloak
+    ports:
+      - 6060:8080
+      - 9000:9000
+
+  app:
+    image: terrifix_mesh:latest
+    container_name: terrifix_mesh
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - 7777:7777
+    depends_on:
+      keycloak:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  grafana_data:
+    driver: local
+  kc_log_data:
+    driver: local

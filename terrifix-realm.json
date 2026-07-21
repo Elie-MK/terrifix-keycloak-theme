@@ -1,0 +1,277 @@
+{
+   "realm":"terrifix",
+   "enabled":true,
+   "sslRequired":"none",
+   "registrationAllowed":false,
+   "loginWithEmailAllowed":true,
+   "duplicateEmailsAllowed":false,
+   "resetPasswordAllowed":true,
+   "editUsernameAllowed":false,
+   "accessTokenLifespan": 1800,
+   "users":[
+      {
+         "username":"user@terrifix.ai",
+         "enabled":true,
+         "email":"user@terrifix.ai",
+         "emailVerified":true,
+         "firstName":"Test",
+         "lastName":"User",
+         "credentials":[
+            {
+               "type":"password",
+               "value":"testpass123",
+               "temporary":false
+            }
+         ],
+         "realmRoles":[
+            "user"
+         ]
+      },
+      {
+         "username":"devteam@terrifix.ai",
+         "enabled":true,
+         "email":"devteam@terrifix.ai",
+         "emailVerified":true,
+         "firstName":"Admin",
+         "lastName":"User",
+         "credentials":[
+            {
+               "type":"password",
+               "value":"86f6}S1IY)jG",
+               "temporary":false
+            }
+         ],
+         "realmRoles":[
+            "admin"
+         ]
+      }
+   ],
+   "roles":{
+      "realm":[
+         {
+            "name":"user",
+            "description":"Default user role"
+         },
+         {
+            "name":"admin",
+            "description":"Administrator role"
+         }
+      ]
+   },
+   "defaultRole":{
+      "name":"user"
+   },
+   "clients":[
+      {
+         "clientId":"terrifix-frontend",
+         "name":"Terrifix Angular Client",
+         "description":"Terrifix Mesh Angular Client",
+         "enabled":true,
+         "protocol":"openid-connect",
+         "publicClient":true,
+         "standardFlowEnabled":true,
+         "implicitFlowEnabled":false,
+         "directAccessGrantsEnabled":false,
+         "serviceAccountsEnabled":false,
+         "redirectUris":[
+            "http://localhost/*",
+            "http://localhost:4200/*"
+         ],
+         "webOrigins":[
+            "http://localhost",
+            "http://localhost:4200"
+         ],
+         "baseUrl":"http://localhost",
+         "attributes":{
+            "post.logout.redirect.uris":"http://localhost/*"
+         },
+         "defaultClientScopes":[
+            "basic",
+            "profile",
+            "roles",
+            "email"
+         ]
+      },
+      {
+         "clientId":"terrifix-backend",
+         "name":"Terrifix FastAPI Backend",
+         "enabled":true,
+         "protocol":"openid-connect",
+         "publicClient":false,
+         "clientAuthenticatorType":"client-secret",
+         "secret":"obrI7k5kmKh4XmoEmqbJqRyqp8zLSxt8",
+         "standardFlowEnabled":false,
+         "directAccessGrantsEnabled":false,
+         "serviceAccountsEnabled":true,
+         "authorizationServicesEnabled":false,
+         "fullScopeAllowed":false,
+         "defaultClientScopes":[
+            "basic",
+            "profile",
+            "email",
+            "roles"
+         ]
+      },
+      {
+         "clientId":"open-webui",
+         "name":"Open WebUI Client",
+         "enabled":true,
+         "protocol":"openid-connect",
+         "publicClient":false,
+         "standardFlowEnabled":true,
+         "implicitFlowEnabled":false,
+         "directAccessGrantsEnabled":false,
+         "serviceAccountsEnabled":true,
+         "clientAuthenticatorType": "client-secret",
+         "secret": "hWyPm69LDEj5CzlmPRRcBqnJLzgcQVkF",
+         "redirectUris": [
+            "http://localhost:1234/oauth/iodc/callback/"
+         ],
+         "webOrigins": [
+            "http://localhost:1234"
+         ],
+         "defaultClientScopes":[
+            "basic",
+            "profile",
+            "roles",
+            "email"
+         ]
+      }
+   ],
+   "clientScopes":[
+      {
+         "name": "basic",
+         "description": "OpenID Connect scope for basic claims",
+         "protocol": "openid-connect",
+         "attributes": {},
+         "protocolMappers": [
+            {
+               "name": "sub",
+               "protocol": "openid-connect",
+               "protocolMapper": "oidc-sub-mapper",
+               "consentRequired": false,
+               "config": {
+                  "access.token.claim": "true",
+                  "id.token.claim": "true",
+                  "userinfo.token.claim": "true",
+                  "lightweight.access.token.claim": "true",
+                  "claim.name": "sub",
+                  "included.client.audience": ""
+               }
+            }
+         ]
+      },
+      {
+         "name": "email",
+         "description": "OpenID Connect built-in scope: email",
+         "protocol": "openid-connect",
+         "attributes": {
+            "include.in.token.scope": "true",
+            "display.on.consent.screen": "true"
+         },
+         "protocolMappers": [
+            {
+               "name": "email",
+               "protocol": "openid-connect",
+               "protocolMapper": "oidc-usermodel-property-mapper",
+               "consentRequired": false,
+               "config": {
+                  "userinfo.token.claim": "true",
+                  "user.attribute": "email",
+                  "id.token.claim": "true",
+                  "access.token.claim": "true",
+                  "claim.name": "email",
+                  "jsonType.label": "String"
+               }
+            }
+         ]
+      },
+      {
+         "name": "profile",
+         "description": "OpenID Connect built-in scope: profile",
+         "protocol": "openid-connect",
+         "attributes": {
+            "display.on.consent.screen": "true",
+            "include.in.token.scope": "true",
+            "consent.screen.text": "${profileScopeConsentText}"
+         },
+         "protocolMappers": [
+            {
+               "name": "username",
+               "protocol": "openid-connect",
+               "protocolMapper": "oidc-usermodel-property-mapper",
+               "consentRequired": false,
+               "config": {
+                  "userinfo.token.claim": "true",
+                  "user.attribute": "username",
+                  "id.token.claim": "true",
+                  "access.token.claim": "true",
+                  "claim.name": "preferred_username",
+                  "jsonType.label": "String"
+               }
+            }
+         ]
+      },
+      {
+         "name": "roles",
+         "protocol": "openid-connect",
+         "protocolMappers": [
+            {
+               "name": "realm roles",
+               "protocol": "openid-connect",
+               "protocolMapper": "oidc-usermodel-realm-role-mapper",
+               "consentRequired": false,
+               "config": {
+                  "access.token.claim": "true",
+                  "claim.name": "realm_access.roles",
+                  "jsonType.label": "String",
+                  "multivalued": "true"
+               }
+            }
+         ]
+      }
+   ],
+   "browserFlow":"browser",
+   "registrationFlow":"registration",
+   "directGrantFlow":"direct grant",
+   "resetCredentialsFlow":"reset credentials",
+   "authenticationFlows":[
+      {
+         "alias":"browser",
+         "description":"Browser login with TOTP",
+         "providerId":"basic-flow",
+         "topLevel":true,
+         "builtIn":true,
+         "authenticationExecutions":[
+            {
+               "authenticator":"auth-username-password-form",
+               "requirement":"REQUIRED"
+            },
+            {
+               "authenticator":"auth-otp-form",
+               "requirement":"ALTERNATIVE"
+            }
+         ]
+      }
+   ],
+   "smtpServer": {
+    "allowutf8": "true",
+    "replyToDisplayName": "",
+    "debug": "true",
+    "starttls": "true",
+    "auth": "true",
+    "writeTimeout": "10000",
+    "envelopeFrom": "",
+    "ssl": "false",
+    "timeout": "10000",
+    "password": "ff75e06ee0e9d4",
+    "port": "2525",
+    "replyTo": "",
+    "host": "smtp.mailtrap.io",
+    "from": "erick@terrifix.ai",
+    "fromDisplayName": "Admin",
+    "authType": "basic",
+    "connectionTimeout": "10000",
+    "user": "3803af9d7d3ac1"
+  }
+}

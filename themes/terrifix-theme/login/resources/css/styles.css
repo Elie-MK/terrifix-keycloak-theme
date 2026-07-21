@@ -1,0 +1,526 @@
+body {
+  font-family: "Albert Sans", sans-serif;
+  background-color: rgba(44, 23, 47, 1);
+  margin: 0;
+}
+#login-pf {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+}
+
+#left-side {
+  background: url("../img/keycloak-bg.png") no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  width: 950px;
+  padding-left: 88px;
+}
+
+#welcome-container {
+  margin-top: 60px;
+}
+
+#welcome-text {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: rgba(228, 213, 72, 1);
+}
+
+#desc-welcome-container {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#first-paragraph {
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 32px;
+  letter-spacing: 0%;
+  color: rgba(247, 248, 250, 1);
+}
+
+#second-paragraph {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 56px;
+  line-height: 100%;
+  color: rgba(255, 255, 255, 1);
+}
+
+#right-side {
+  padding-right: 88px;
+  min-width: 480px;
+}
+
+#form-container {
+  width: 480px;
+  border-radius: 10px;
+  border-width: 1px;
+  gap: 24px;
+  opacity: 1;
+  background: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(224, 225, 227, 1);
+}
+
+#login-header {
+  padding: 24px;
+}
+
+#email-sent-header {
+  padding: 24px;
+  text-align: center;
+}
+
+#login-text {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 24px;
+  line-height: 162%;
+  letter-spacing: 0%;
+  color: rgba(44, 23, 47, 1);
+}
+
+#divider {
+  border-bottom: 1px solid rgba(224, 225, 227, 1);
+}
+
+#login-form {
+  padding: 24px 24px 0px 24px;
+}
+
+#input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#input-form label {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: rgba(30, 28, 30, 1);
+}
+
+#togglePassword {
+  cursor: pointer;
+}
+
+#username-input {
+  height: 44px;
+  border-radius: 80px;
+  border-width: 1px;
+  padding-right: 40px;
+  padding-left: 40px;
+  gap: 80px;
+  opacity: 1;
+  background: rgba(247, 248, 250, 1);
+  outline: none;
+  border: 1px solid rgba(224, 225, 227, 1);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  color: rgba(30, 28, 30, 1);
+}
+
+#username-input:focus {
+  border: 1px solid rgba(159, 35, 173, 1);
+}
+
+#password-input input::placeholder,
+#username-input::placeholder {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  color: rgba(141, 149, 152, 1);
+}
+
+.password-wrapper {
+  margin-top: 16px;
+}
+
+#password-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 44px;
+  border-radius: 80px;
+  border-width: 1px;
+  padding-right: 40px;
+  padding-left: 40px;
+  gap: 80px;
+  opacity: 1;
+  background: rgba(247, 248, 250, 1);
+  border: 1px solid rgba(224, 225, 227, 1);
+}
+
+#password-input:focus-within {
+  border: 1px solid rgba(159, 35, 173, 1);
+}
+
+#password-input input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  outline: none;
+
+  color: rgba(30, 28, 30, 1);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  color: rgba(30, 28, 30, 1);
+}
+
+#forgot-password-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+#forgot-password-container a {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 140%;
+  text-transform: capitalize;
+  color: rgba(80, 84, 85, 1);
+  text-decoration: none;
+}
+
+#forgot-password-container a:hover {
+  color: rgba(0, 117, 196, 1);
+  transition: 0.5s ease-in all;
+  text-decoration: underline;
+}
+
+#login-btn-container {
+  margin-top: 40px;
+}
+
+#login-btn {
+  width: 100%;
+  height: 51px;
+  border-radius: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-right: 24px;
+  padding-bottom: 16px;
+  padding-left: 24px;
+  opacity: 1;
+  background: rgba(159, 35, 173, 1);
+  cursor: pointer;
+  border: none;
+  margin-bottom: 24px;
+}
+
+#login-btn:hover {
+  background: rgba(128, 53, 138, 1);
+  transition: 0.5s ease-in all;
+}
+
+#login-btn span {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 1);
+}
+
+.error-message,
+.error {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  color: rgba(242, 7, 77, 1);
+}
+
+#password-input.input-error,
+#username-input.input-error {
+  border: 1px solid #e5484d;
+  outline: none;
+}
+
+.confirm-password {
+  border: 1px solid #e5484d;
+  outline: none;
+}
+
+#login-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.password-strength-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#password-strength,
+.title-password-strength {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: rgba(80, 84, 85, 1) !important;
+}
+
+.password-strength-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#weak,
+#medium,
+#strong {
+  width: 100%;
+  opacity: 1;
+  border-width: 4px;
+  border: 4px solid rgba(224, 225, 227, 1);
+  border-radius: 20px;
+}
+
+/* Forgot password screen */
+
+.forgot-password-desc-container {
+  margin-bottom: 16px;
+}
+
+.forgot-password-desc {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  color: rgba(80, 84, 85, 1);
+}
+
+#checkmark-success {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+#text-desc-container {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.container-content {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+#text-desc-container span {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  text-align: center;
+  color: rgba(80, 84, 85, 1);
+}
+
+#back-login-container {
+  width: 100%;
+  margin-top: 35px;
+  margin-bottom: 24px;
+  display: flex;
+}
+
+#email-sent-title {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 162%;
+  letter-spacing: 0%;
+  color: rgba(30, 28, 30, 1);
+}
+
+#back-login-btn {
+  width: 100%;
+  border-radius: 80px;
+  justify-content: space-between;
+  opacity: 1;
+  padding-top: 16px;
+  padding-right: 24px;
+  padding-bottom: 16px;
+  padding-left: 24px;
+  background: rgba(159, 35, 173, 1);
+  text-decoration: none;
+  text-align: center;
+}
+
+#back-login-btn span {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 1);
+}
+
+#togglePasswordPasswordNew,
+#togglePasswordPasswordConfirm {
+  cursor: pointer;
+}
+
+.requirement-context {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 23px;
+  opacity: 1;
+  border-radius: 50px;
+  border-width: 1px;
+  padding-top: 2px;
+  padding-right: 8px;
+  padding-bottom: 2px;
+  padding-left: 8px;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #e0e1e3;
+
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 160%;
+  letter-spacing: 0%;
+  color: #8d9598;
+}
+
+.password-requirements {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.password-requirements-text {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: #505455;
+}
+
+.password-requirements-container {
+  margin-top: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.requirement-context .icon svg {
+  display: block;
+}
+
+/* VALID */
+.requirement-context.valid {
+  color: #00ab44;
+}
+
+/* INVALID */
+.requirement-context.invalid {
+  color: #8d9598;
+}
+
+.password-strength-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.title-password-strength {
+  font-size: 14px;
+  color: #505455;
+}
+
+#password-strength {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.password-strength-state {
+  display: flex;
+  gap: 8px;
+}
+
+.text-center {
+  text-align: center;
+  justify-content: center !important;
+}
+
+/* Active states */
+
+#weak.active,
+#medium.active,
+#strong.active {
+  border: 4px solid var(--strength-color);
+}
+
+#password-strength-container {
+  display: none;
+  margin-top: 8px;
+}
+
+#password-requirements-container {
+  display: none;
+}
+
+@media (max-width: 576px) {
+  #login-pf {
+    display: flex;
+    flex-direction: column;
+  }
+  #left-side {
+    background: url("../img/mobile-keycloak-bg.png") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding-left: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 1024px) {
+}
+
+@media (min-width: 1280px) {
+}
+
+@media (min-width: 1500px) {
+  #left-side {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1920px) {
+  #left-side {
+    width: 100%;
+  }
+}

@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 30s
+
+scrape_configs:
+  - job_name: "gpu_metrics"
+    static_configs:
+      # for local development, forward a port from the control node through ssh
+      - targets: ["localhost:9400"]
+  - job_name: "sys_metrics"
+    static_configs:
+      - targets: ["localhost:9100"]
+  - job_name: "ollama_metrics"
+    static_configs:
+      # for local development, forward a port from the control node through ssh
+      - targets: ["localhost:7000"]
+  - job_name: "keycloak"
+    metrics_path: "/auth/metrics"
+    static_configs:
+      - targets: ["keycloak:9000"]
+  - job_name: "terrifix_mesh"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: [ "terrifix_mesh:7777" ]
+  - job_name: "terrifix_chat"
+    metrics_path: "/chat-metrics"
+    static_configs:
+      - targets: [ "terrifix_mesh:7777" ]

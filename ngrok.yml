@@ -1,0 +1,17 @@
+version: "3"
+agent:
+    authtoken: 3Bl4pZmX1C4DODqdnLGjpn08sc2_2ufxi6M6HTtWxNSZJ8yFa
+
+tunnels:
+  app:
+    proto: http
+    addr: 6060
+    traffic_policy:
+      on_http_response:
+        - actions:
+            - type: add-headers
+              config:
+                headers:
+                  Cross-Origin-Resource-Policy: cross-origin
+                  Cross-Origin-Opener-Policy: same-origin-allow-popups
+                  Cross-Origin-Embedder-Policy: require-corp
