@@ -6,7 +6,7 @@ body {
 #login-pf {
   display: flex;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 #left-side {
@@ -14,7 +14,7 @@ body {
   background-size: cover;
   display: flex;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   width: 950px;
   padding-left: 88px;
 }
@@ -63,6 +63,9 @@ body {
 
 #form-container {
   width: 480px;
+}
+#two-factor-container,
+#form-container {
   border-radius: 10px;
   border-width: 1px;
   gap: 24px;
@@ -115,6 +118,8 @@ body {
   cursor: pointer;
 }
 
+#userLabel,
+#totp,
 #username-input {
   height: 44px;
   border-radius: 80px;
@@ -132,11 +137,14 @@ body {
   letter-spacing: -0.36px;
   color: rgba(30, 28, 30, 1);
 }
-
+#userLabel:focus,
+#totp:focus,
 #username-input:focus {
   border: 1px solid rgba(159, 35, 173, 1);
 }
 
+#userLabel::placeholder,
+#totp::placeholder,
 #password-input input::placeholder,
 #username-input::placeholder {
   font-weight: 400;
@@ -257,6 +265,7 @@ body {
   color: rgba(242, 7, 77, 1);
 }
 
+#totp.input-error,
 #password-input.input-error,
 #username-input.input-error {
   border: 1px solid #e5484d;
@@ -486,6 +495,26 @@ body {
 
 #password-requirements-container {
   display: none;
+}
+
+#description {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  color: rgba(255, 255, 255, 1);
+}
+
+.hide-element {
+  display: none;
+}
+
+.show-element {
+  display: inline;
+}
+
+.pointer {
+  cursor: pointer;
 }
 
 @media (max-width: 576px) {

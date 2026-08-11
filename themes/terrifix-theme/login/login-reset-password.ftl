@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sign in to terrifix</title>
+    <title>Reset Your Password - terrifix</title>
 
     <link 
       rel="icon"
