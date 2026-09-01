@@ -40,7 +40,7 @@
 
             <div>
                 <#if url.loginUrl?has_content>
-                    <a href="${url.loginUrl}" class="login-button">
+                    <a href="/" class="login-button">
                         login
                     </a>
                 </#if>
@@ -89,11 +89,11 @@
 
                 <div class="button-container">
 
-                    <a href="${url.loginUrl}" class="back-login-btn">
+                    <a href="/" class="back-login-btn">
                         <span>Back to Login</span>
                     </a>
 
-                    <a href="#" class="help-btn">
+                    <a href="/" class="help-btn">
                         I NEED HELP
                     </a>
 
@@ -136,11 +136,11 @@
 
                     <div class="button-container">
 
-                        <a href="${url.loginUrl}" class="back-login-btn">
+                        <a href="/" class="back-login-btn">
                             <span>Back to Login</span>
                         </a>
 
-                        <a href="#" class="help-btn">
+                        <a href="/" class="help-btn">
                             I NEED HELP
                         </a>
 
@@ -163,7 +163,7 @@
 
                 <#if url.loginUrl?has_content>
                     <a
-                        href="${url.loginUrl}"
+                        href="/"
                         class="terrifix-error-button"
                     >
                         Back to Sign In

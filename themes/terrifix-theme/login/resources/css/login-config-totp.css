@@ -20,6 +20,10 @@
   margin-bottom: 114px;
 }
 
+#login-header {
+  padding: 40px 32px;
+}
+
 #login-header-title {
   font-weight: 700;
   font-style: Bold;
@@ -31,7 +35,7 @@
 
 #two-factor-content {
   padding: 0 40px;
-  margin: 33px 0;
+  margin: 39px 0;
 }
 
 .two-factor-content-title {
@@ -52,6 +56,11 @@
   line-height: 24px;
   letter-spacing: 0%;
   color: rgba(80, 84, 85, 1);
+  margin-bottom: 24px;
+}
+
+.configuration-values-text {
+  font-size: 14px;
 }
 
 .authenticator-app-container {
@@ -95,7 +104,7 @@
   width: 176px;
   height: 176px;
   opacity: 1;
-  border-radius: 5px;
+  border-radius: 20px;
   gap: 8px;
   padding: 8px;
 }
@@ -110,7 +119,6 @@
   background: rgba(255, 251, 218, 0.55);
   border: 1px solid rgba(224, 225, 227, 1);
   display: flex;
-  justify-content: center;
   align-items: center;
   margin-top: 8px;
 
@@ -144,7 +152,7 @@
 }
 
 #input-form {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .confirm-btn-container {
@@ -287,7 +295,7 @@ input[type="checkbox"]:checked::after {
 }
 .configuration-values-title {
   font-weight: 400;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 140%;
   letter-spacing: 0%;
   color: rgba(30, 28, 30, 1);
@@ -306,7 +314,7 @@ input[type="checkbox"]:checked::after {
   border-radius: 8px;
   border-width: 1px;
   gap: 8px;
-  padding: 16px;
+  padding: 7px 16px;
   background: rgba(247, 248, 250, 1);
   border: 1px solid rgba(224, 225, 227, 1);
   margin-top: 16px;
@@ -352,4 +360,8 @@ input[type="checkbox"]:checked::after {
   min-height: 1500px;
   width: 950px;
   padding-left: 88px;
+}
+
+#welcome-container {
+  margin-top: 48px !important;
 }

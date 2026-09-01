@@ -108,3 +108,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const totpCode = document.getElementById("totp-code");
+
+  if (!totpCode) {
+    return;
+  }
+
+  const code = totpCode.textContent.trim().toUpperCase();
+
+  const groups = code.match(/.{1,4}/g);
+
+  totpCode.textContent = groups.join(" ");
+});

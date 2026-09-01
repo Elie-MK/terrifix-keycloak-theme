@@ -19,7 +19,7 @@
 <div id='login-pf'>
 <div id='left-side'>
 
-  <div>
+  <div id='left-side-content'>
   <div>
 <svg width="190" height="53" viewBox="0 0 190 53" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M48.8872 38.9592L42.143 36.0132L29.9783 41.3515C28.4218 42.0524 26.732 42.408 25.025 42.394C23.3222 42.3815 21.6392 42.027 20.0761 41.3515L7.90707 36.0132L1.16718 38.9592C0.0597246 39.448 0.0078125 40.616 0.0078125 40.9837C0.0078125 41.3515 0.111636 42.5195 1.16718 43.0083L21.3912 51.9069C22.5333 52.4223 23.772 52.6889 25.025 52.6889C26.2781 52.6889 27.5168 52.4223 28.6589 51.9069L48.8829 43.0083C49.9903 42.5195 50.0422 41.3515 50.0422 40.9837C50.0422 40.616 49.9384 39.448 48.8872 38.9592Z" fill="white"/>
@@ -113,13 +113,12 @@
     </div>
       <div class="error" id="username-error"></div>
 
-<#if message?has_content && message.type == 'error'>
-  <div id="kc-error-message" class="error-message">
-        Invalid username or email address. Please check and try again.
-  </div>
-</#if>
+    <#if message?has_content && message.type == 'error' && message.summary?no_esc != 'Your login attempt timed out. Login will start from the beginning.' >
+      <div id="kc-error-message" class="error-message">
+            Invalid username or email address. Please check and try again.
+      </div>
+    </#if>
     
-
     <div id='input-form' class="password-wrapper">
     <label for="password" class="sr-only">Password *</label>
 <div id="password-input">
@@ -148,7 +147,7 @@
 
 
    <div id='forgot-password-container'>
-<#if message?has_content && message.type == 'error'>
+<#if message?has_content && message.type == 'error' && message.summary?no_esc != 'Your login attempt timed out. Login will start from the beginning.'>
   <div id="kc-error-message" class="error-message">
         Invalid password. Please check and try again.
   </div>

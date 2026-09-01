@@ -5,15 +5,16 @@ body {
 }
 #login-pf {
   display: flex;
-  align-items: center;
   min-height: 100vh;
+}
+
+#left-side-content {
+  margin-top: 120px;
 }
 
 #left-side {
   background: url("../img/keycloak-bg.png") no-repeat center center;
   background-size: cover;
-  display: flex;
-  align-items: center;
   min-height: 100vh;
   width: 950px;
   padding-left: 88px;
@@ -63,6 +64,7 @@ body {
 
 #form-container {
   width: 480px;
+  margin-top: 120px;
 }
 #two-factor-container,
 #form-container {
@@ -220,10 +222,11 @@ body {
 }
 
 #login-btn-container {
-  margin-top: 40px;
+  margin-top: 32px !important;
 }
 
 #login-btn {
+  font-family: "Albert Sans", sans-serif;
   width: 100%;
   height: 51px;
   border-radius: 80px;
@@ -239,6 +242,10 @@ body {
   cursor: pointer;
   border: none;
   margin-bottom: 24px;
+}
+
+.password-requirements-container {
+  margin-top: 6px;
 }
 
 #login-btn:hover {
@@ -331,6 +338,7 @@ body {
   display: flex;
   justify-content: center;
   margin-top: 24px;
+  margin-bottom: 0;
 }
 
 #text-desc-container {
@@ -338,6 +346,11 @@ body {
   margin-top: 16px;
 }
 
+.container-passwd-content {
+  margin-top: 18px !important;
+}
+
+.container-passwd-content,
 .container-content {
   padding-left: 24px;
   padding-right: 24px;
@@ -354,7 +367,7 @@ body {
 
 #back-login-container {
   width: 100%;
-  margin-top: 35px;
+  margin-top: 40px !important;
   margin-bottom: 24px;
   display: flex;
 }
@@ -379,6 +392,11 @@ body {
   background: rgba(159, 35, 173, 1);
   text-decoration: none;
   text-align: center;
+}
+
+#back-login-btn:hover {
+  background: rgba(128, 53, 138, 1);
+  transition: 0.5s ease-in all;
 }
 
 #back-login-btn span {
@@ -552,4 +570,21 @@ body {
   #left-side {
     width: 100%;
   }
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: inline-flex;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 9999s ease-in-out 0s;
 }

@@ -1,0 +1,235 @@
+body {
+  font-family: "Albert Sans", sans-serif;
+  background-color: rgba(44, 23, 47, 1);
+  margin: 0;
+}
+#login-pf {
+  display: flex;
+  min-height: 100vh;
+}
+
+#left-side-content {
+  margin-top: 120px;
+}
+
+#left-side {
+  background: url("../img/keycloak-bg.png") no-repeat center center;
+  background-size: cover;
+  min-height: 100vh;
+  width: 950px;
+  padding-left: 88px;
+}
+
+#welcome-container {
+  margin-top: 60px;
+}
+
+#welcome-text {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: rgba(228, 213, 72, 1);
+}
+
+#desc-welcome-container {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#first-paragraph {
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 32px;
+  letter-spacing: 0%;
+  color: rgba(247, 248, 250, 1);
+}
+
+#second-paragraph {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 56px;
+  line-height: 100%;
+  color: rgba(255, 255, 255, 1);
+}
+
+#right-side {
+  padding-right: 88px;
+  min-width: 480px;
+}
+
+#form-container {
+  width: 480px;
+  margin-top: 120px;
+}
+#form-container {
+  border-radius: 10px;
+  border-width: 1px;
+  gap: 24px;
+  opacity: 1;
+  background: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(224, 225, 227, 1);
+}
+
+#login-header {
+  padding: 24px;
+}
+
+#email-sent-header {
+  padding: 24px;
+  text-align: center;
+}
+
+#login-text {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 24px;
+  line-height: 162%;
+  letter-spacing: 0%;
+  color: rgba(44, 23, 47, 1);
+}
+
+#divider {
+  border-bottom: 1px solid rgba(224, 225, 227, 1);
+}
+
+#checkmark-success {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+#text-desc-container {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.container-content {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+#text-desc-container span {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  text-align: center;
+  color: rgba(80, 84, 85, 1);
+}
+
+#back-login-container {
+  margin-top: 40px !important;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#email-sent-title {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 162%;
+  letter-spacing: 0%;
+  color: rgba(30, 28, 30, 1);
+}
+
+#back-login-btn {
+  border-radius: 80px;
+  justify-content: space-between;
+  opacity: 1;
+  padding-top: 16px;
+  padding-right: 24px;
+  padding-bottom: 16px;
+  padding-left: 24px;
+  background: rgba(159, 35, 173, 1);
+  text-decoration: none;
+  text-align: center;
+}
+
+#back-login-btn:hover {
+  background: rgba(128, 53, 138, 1);
+  transition: 0.5s ease-in all;
+}
+
+#back-login-btn span {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 1);
+}
+
+.text-center {
+  text-align: center;
+  justify-content: center !important;
+}
+
+#description {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  color: rgba(255, 255, 255, 1);
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.text-muted {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  text-align: center;
+  color: rgba(80, 84, 85, 1);
+  text-align: center;
+}
+
+.text-muted-container {
+  text-align: center;
+}
+
+@media (max-width: 576px) {
+  #login-pf {
+    display: flex;
+    flex-direction: column;
+  }
+  #left-side {
+    background: url("../img/mobile-keycloak-bg.png") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding-left: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 1024px) {
+}
+
+@media (min-width: 1280px) {
+}
+
+@media (min-width: 1500px) {
+  #left-side {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1920px) {
+  #left-side {
+    width: 100%;
+  }
+}

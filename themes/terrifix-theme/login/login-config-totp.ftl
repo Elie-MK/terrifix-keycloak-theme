@@ -50,12 +50,12 @@
 </div>
 
       <div id='welcome-container'>
-      <span id='welcome-text' >Verify your EMAIL address</span>
+      <span id='welcome-text' >ACCOUNT SECURITY</span>
       </div>
 
       <div id='desc-welcome-container'>
-      <span id='title-totp' >Set Up Two-Factor Authentication</span>
-      <span id='description' >Enhance your account security by completing these 3 steps.</span>
+      <span id='title-totp' >Enhance Your Account Security</span>
+      <span id='description' >Follow the steps below to continue securely.</span>
       
       </div>
   </div>
@@ -129,11 +129,11 @@
         </div>
 
         <div class="unable-scan-btn-container">
-            <a id='unable-btn' class='unable-scan-btn'>Unable to scan?</a>
+            <a id='unable-btn' class='unable-scan-btn'>Unable to Scan?</a>
         </div>
 </div>
         <div id='step-two-code' class='step-two-container hide-element'>
-            <div>
+            <div class='two-factor-content-title-container'>
                 <span class="two-factor-content-title"><span class='two-factor-content-title-number'>02.</span> Enter the Setup Key </span>
             </div>
 
@@ -143,14 +143,14 @@
                 <div class='totpSecret-input-container'>
                     <span class='setup-key-title'>Setup Key</span>
                     <div class='totpSecret-input'>
-                        <span class='totpSecret-code'>${totp.totpSecret}</span>
+                        <span id='totp-code' class='totpSecret-code'>${totp.totpSecret}</span>
                        <div id='copy-icon'></div>
                     </div>
                 </div>
             </div>
 
             <div class='configuration-values-container'>
-                <span class='configuration-values-title'><strong>Configuration Values</strong> (If Needed)</span>
+                <span class='configuration-values-title'><strong>Configuration Values</strong> <span class='configuration-values-text'>(If Needed)</span></span>
                 <span class='configuration-values-desc'>Use these settings if required by your authenticator application:</span>
             </div>
 

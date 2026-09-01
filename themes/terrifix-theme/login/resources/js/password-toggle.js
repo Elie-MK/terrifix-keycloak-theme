@@ -109,3 +109,64 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const passwordNew = document.getElementById("password-new");
+  const passwordConfirm = document.getElementById("password-confirm");
+
+  const togglePasswordPasswordNew = document.getElementById(
+    "togglePasswordPasswordNew",
+  );
+  const togglePasswordPasswordConfirm = document.getElementById(
+    "togglePasswordPasswordConfirm",
+  );
+
+  if (
+    !passwordNew ||
+    !passwordConfirm ||
+    !togglePasswordPasswordNew ||
+    !togglePasswordPasswordConfirm
+  ) {
+    return;
+  }
+
+  const updateToggleVisibility = (input, toggle) => {
+    const hasValue = input.value.length > 0;
+
+    toggle.classList.toggle("hidden", !hasValue);
+    toggle.classList.toggle("visible", hasValue);
+  };
+
+  // Initial state
+  updateToggleVisibility(passwordNew, togglePasswordPasswordNew);
+  updateToggleVisibility(passwordConfirm, togglePasswordPasswordConfirm);
+
+  // New password
+  passwordNew.addEventListener("input", () => {
+    updateToggleVisibility(passwordNew, togglePasswordPasswordNew);
+  });
+
+  // Confirm password
+  passwordConfirm.addEventListener("input", () => {
+    updateToggleVisibility(passwordConfirm, togglePasswordPasswordConfirm);
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleButton = document.getElementById("togglePassword");
+  const password = document.getElementById("password");
+
+  if (!toggleButton || !password) return;
+
+  toggleButton.classList.add("hidden");
+
+  password.addEventListener("input", () => {
+    if (password.value.trim().length > 0) {
+      toggleButton.classList.remove("hidden");
+      toggleButton.classList.add("visible");
+    } else {
+      toggleButton.classList.remove("visible");
+      toggleButton.classList.add("hidden");
+    }
+  });
+});
