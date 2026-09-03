@@ -38,13 +38,13 @@
                 </svg>
             </div>
 
-            <div>
+            <div class='login-button-container'>
                 <#if url.loginUrl?has_content>
                     <a href="/" class="login-button">
                         login
                     </a>
                 </#if>
-
+                <div class='underline-hover'></div>
             </div>
         </div>
        <div class='divider-container'>

@@ -32,6 +32,33 @@
   text-decoration: none;
 }
 
+.login-button-container {
+  position: relative;
+  &:hover {
+    transition: 0.3s ease-in-out;
+
+    .login-button {
+      font-weight: 700;
+      color: rgba(30, 28, 30, 1);
+    }
+    .underline-hover {
+      display: block;
+    }
+  }
+}
+
+.underline-hover {
+  position: absolute;
+  display: none;
+  width: 50px;
+  height: 3px;
+  gap: 8px;
+  opacity: 1;
+  background-color: rgba(128, 53, 138, 1);
+  top: 35px;
+  right: 0;
+}
+
 .content-container {
   display: flex;
   justify-content: center;
